@@ -12,19 +12,22 @@
             val data: List<Mahasiswa>
         )
 
-         data class Mahasiswa(
-             @SerializedName("id")
-             val id: String,
+    data class Mahasiswa(
+        @SerializedName("id")
+        val id: String,
 
-            @SerializedName("nim")
-            val nim: String,
+        @SerializedName("nim")
+        val nim: String,
 
-            @SerializedName("nama")
-            val nama: String,
+        @SerializedName("nama")
+        val nama: String,
 
-            @SerializedName("jurusan")
-            val jurusan: String
-         )
+        @SerializedName("jurusan")
+        val jurusan: String,
+
+        @SerializedName("jurusan_id")
+        val jurusanId: String? = null
+    )
 
              // Untuk GET by ID: data = object tunggal, bukan list
          data class MahasiswaDetailResponse(

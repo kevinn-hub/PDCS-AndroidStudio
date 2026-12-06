@@ -8,7 +8,9 @@ import com.a2511500012.Mahasiswa.model.Mahasiswa
 
 class MahasiswaAdapter(
     private var items: List<Mahasiswa> = emptyList(),
-    private val onItemClick: (Mahasiswa) -> Unit = {}
+    private val onItemClick: (Mahasiswa) -> Unit = {},
+    private val onEdit: (Mahasiswa) -> Unit = {},
+    private val onHapus: (Mahasiswa) -> Unit = {}
 ) : RecyclerView.Adapter<MahasiswaAdapter.ViewHolder>() {
 
     inner class ViewHolder(
@@ -23,12 +25,25 @@ class MahasiswaAdapter(
             binding.root.setOnClickListener {
                 onItemClick(m)
             }
+
+            binding.btnEdit.setOnClickListener {
+                onEdit(m)
+            }
+
+            binding.btnHapus.setOnClickListener {
+                onHapus(m)
+            }
         }
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): ViewHolder {
         val binding = ItemMahasiswaBinding.inflate(
-            LayoutInflater.from(parent.context), parent, false
+            LayoutInflater.from(parent.context),
+            parent,
+            false
         )
 
         return ViewHolder(binding)
